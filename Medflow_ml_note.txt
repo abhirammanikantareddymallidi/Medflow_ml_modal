@@ -1,0 +1,51 @@
+Here is the step-by-step guide to run every part of the project:
+
+Step 1: Open Your Terminal & Navigate to the Project
+Open PowerShell or Command Prompt (in VS Code / IDE, press Ctrl + ~ to open the built-in terminal), then run:
+
+powershell
+cd "C:\Users\Abhiram\OneDrive\Desktop\Medflow\medical_waste_ai"
+
+
+Step 2: Run the Web Application (Streamlit UI)
+To start the interactive web dashboard with the file uploader and colour-coded bin recommendation:
+
+powershell
+streamlit run app.py
+Your default browser will automatically open to http://localhost:8501
+You can drag & drop any medical waste image (.jpg, .png) or click on the demo sample buttons to see instant predictions.
+To stop the app anytime in your terminal, press Ctrl + C.
+
+
+Step 3: Run Prediction on a Single Image (CLI)
+To test classifying an image directly from the command line:
+
+powershell
+python predict.py sample_images/used_gloves.jpg
+Or test with any of the other sample images:
+
+powershell
+python predict.py sample_images/needle.jpg
+python predict.py sample_images/blood_soaked_cotton.jpg
+python predict.py sample_images/medicine_vial.jpg
+
+
+Step 4: Run Model Evaluation
+To evaluate model accuracy across all test images and generate a confusion matrix image:
+
+powershell
+python evaluate.py
+Prints accuracy, precision, recall, and F1-score for all 22 classes.
+Saves the visual confusion matrix image to results/confusion_matrix.png.
+
+
+Step 5: Train the Model
+To train the MobileNetV3-Large neural network on your dataset:
+
+powershell
+python train_torch.py
+(If you are in a Python 3.11/3.12 environment with TensorFlow installed, you can also run python train.py)
+
+Automatically learns features across all classes in dataset/train/.
+Saves the best model weights to models/medical_waste_mobilenetv3.pt.
+Generates learning curve charts at results/accuracy.png and results/loss.png.	

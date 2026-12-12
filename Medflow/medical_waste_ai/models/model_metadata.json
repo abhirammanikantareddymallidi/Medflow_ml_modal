@@ -1,0 +1,43 @@
+{
+  "model_name": "medical_waste_mobilenetv3.pt",
+  "architecture": "MobileNetV3-Large",
+  "framework": "PyTorch",
+  "image_size": [
+    224,
+    224
+  ],
+  "channels": 3,
+  "num_classes": 23,
+  "class_names": [
+    "ampoules_full",
+    "ampuoles_broken",
+    "blood_soaked_bandages",
+    "disinfectant_bottles",
+    "episiotomy_scissors",
+    "expired_tablets",
+    "forceps",
+    "general_organic_waste",
+    "hemostats",
+    "human_organs",
+    "iv_bottles",
+    "mayo_scissors",
+    "scalpels",
+    "stitch_removal_scissors",
+    "syrup_bottles",
+    "tweezers",
+    "uncategorized_or_overlapping",
+    "used_masks",
+    "used_medical_gloves",
+    "used_medical_paper",
+    "used_syringes",
+    "vaccine_or_medicine_vials",
+    "waterbottles"
+  ],
+  "preprocessing_method": "ImageNet normalization (mean=[0.485,0.456,0.406], std=[0.229,0.224,0.225])",
+  "preprocessing_note": "Resize to 224x224, convert to RGB, ToTensor, then Normalize. DO NOT apply twice.",
+  "confidence_threshold": 0.6,
+  "best_val_accuracy": 0.981025641025641,
+  "test_accuracy": 0.977948717948718,
+  "macro_f1": 0.9768439562173586,
+  "dataset_dir": "C:\\Users\\Abhiram\\Downloads\\Dataset"
+}
